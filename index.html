@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Do You Love Me?</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        background-color: #ffe4e1;
+        margin: 0;
+      }
+      h1 {
+        font-size: 2em;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .button-container {
+        position: relative;
+        width: 100%;
+        max-width: 320px;
+        height: 250px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        position: absolute;
+        transition: 0.3s ease;
+      }
+      #yes-btn {
+        left: 40px;
+        top: 100px;
+      }
+      #no-btn {
+        left: 180px;
+        top: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Do you love me?</h1>
+    <div class="button-container">
+      <button id="yes-btn">Yes ❤️</button>
+      <button id="no-btn">No 😅</button>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("no-btn");
+      const yesBtn = document.getElementById("yes-btn");
+      const container = document.querySelector(".button-container");
+
+      let hoverCount = 0;
+      let noTurnedYes = false;
+
+      function moveNoButton() {
+        hoverCount++;
+        if (hoverCount < 5) {
+          const maxX = container.clientWidth - noBtn.offsetWidth;
+          const maxY = container.clientHeight - noBtn.offsetHeight;
+          const randomX = Math.random() * maxX;
+          const randomY = Math.random() * maxY;
+          noBtn.style.left = `${randomX}px`;
+          noBtn.style.top = `${randomY}px`;
+        } else if (!noTurnedYes) {
+          noBtn.textContent = "Yes ❤️";
+          noTurnedYes = true;
+        }
+      }
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+
+      noBtn.addEventListener(
+        "touchstart",
+        function (e) {
+          e.preventDefault();
+          moveNoButton();
+        },
+        { passive: false }
+      );
+
+      yesBtn.addEventListener("click", () => {
+        alert("Yay! I love you too! 💖");
+      });
+      
+      noBtn.addEventListener("click", () => {
+        if (noTurnedYes) {
+          alert("Yay! I love you too! 💖");
+        }
+      });
+    </script>
+  </body>
+</html>
